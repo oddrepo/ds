@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; font-family: "Inter", sans-serif !important; }
+body { margin: 0; background: #fff; font-family: "Inter", sans-serif !important; font-synthesis: none; }
+.theme-panel { padding: 20px; }
+.theme-light { background: #fff; color: #000; min-height: 100vh; }
+
+.theme-dark { background: #000; color: #fff; min-height: 100vh; display: none; }
+body.dark-mode .theme-light { display: none; }
+body.dark-mode .theme-dark { display: block; }
+.theme-toggle {
+  position: fixed; z-index: 10; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px;
+  border: 0; outline: none; appearance: none;
+  border-radius: 999px; background: #f2f2f2; color: #171717;
+  box-shadow: none; font-size: 13px; cursor: pointer;
+  user-select: none;
+}
+.theme-toggle input { margin: 0; width: 16px; height: 16px; accent-color: #222; cursor: pointer; }
+body.dark-mode .theme-toggle { background: #292929; color: #fff; }
+body.dark-mode .theme-toggle input { accent-color: #fff; }
+.theme-toggle:focus, .theme-toggle:focus-visible, .theme-toggle:active { outline: none; border: 0; }
+
+/* Палитра тёмной темы — значения взяты из приложенных SVG */
+.theme-dark .normal { --h: 147; --s: 100%; --l: 10.4%; --rgb: 0, 53, 24; --text: #07964B; }
+.theme-dark .good { --h: 142; --s: 90%; --l: 20%; --rgb: 5, 100, 48; --text: rgba(255,255,255,.48); }
+.theme-dark .excellent { --h: 145; --s: 98%; --l: 26.9%; --rgb: 3, 135, 65; --text: rgba(255,255,255,1); }
+.theme-dark .high { --h: 210; --s: 89%; --l: 17.3%; --rgb: 5, 45, 84; --text: rgba(255,255,255,.48); }
+.theme-dark .unrated { --h: 0; --s: 0%; --l: 17.6%; --rgb: 45, 45, 47; --text: #818184; }
+.theme-dark .certified { --h: 45; --s: 100%; --l: 14.5%; --rgb: 74, 55, 0; --text: rgba(255,255,255,1); }
+
+.theme-dark .owner-sticker {
+  background: linear-gradient(90deg, hsl(278.96 73.33% 20.59%) 0%, hsl(258.59 59.66% 23.33%) 100%);
+  color: rgba(255,255,255,1);
+}
+
+h2 { font-size: 20px; font-weight: 600; margin: 0 0 20px; }
+.section { margin-bottom: 40px; }
+.price-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.web-sticker {
+  padding: 3px 8px; border-radius: 999px; display: inline-flex;
+  align-items: center; gap: 8px; font-size: 13px !important; line-height: 18px;
+  white-space: nowrap; cursor: pointer;
+  background-color: hsl(var(--h), var(--s), var(--l));
+  color: var(--text);
+}
+.normal { --h: 134.6; --s: 82.2%; --l: 91.2%; --rgb: 214, 251, 223; --text: #07964B; }
+.good { --h: 137.4; --s: 65.6%; --l: 68%; --rgb: 120, 227, 151; --text: #038140; }
+.excellent { --h: 146.1; --s: 76.4%; --l: 43.1%; --rgb: 26, 194, 99; --text: #fff; }
+.high { --h: 211.2; --s: 100%; --l: 95.1%; --rgb: 230, 242, 255; --text: #858585; }
+.unrated { --h: 240; --s: 7.7%; --l: 94.9%; --rgb: 241, 241, 243; --text: #858585; }
+.certified {
+  --h: 47.32; --s: 100%; --l: 86.08%; --rgb: 255, 240, 184;
+  --text: rgba(0, 0, 0, 1);
+}
+.owner-sticker {
+  background: linear-gradient(90deg, hsl(273.53 94.44% 92.94%) 0%, hsl(248.28 82.86% 93.14%) 100%);
+  color: rgba(0, 0, 0, 1);
+  gap: 4px;
+  line-height: 18px;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+.owner-icon { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+.chevron { width: 10px; height: 7px; flex: none; }
+.theme-light .web-sticker:hover {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04));
+}
+.theme-dark .web-sticker:hover {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04));
+}
+.theme-light .owner-sticker:hover {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04)),
+    linear-gradient(90deg, hsl(273.53 94.44% 92.94%) 0%, hsl(248.28 82.86% 93.14%) 100%);
+}
+.theme-dark .owner-sticker:hover {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)),
+    linear-gradient(90deg, hsl(278.96 73.33% 20.59%) 0%, hsl(258.59 59.66% 23.33%) 100%);
+}
+.example-sticker { background-color: #3B4894; color: #fff; }
+.theme-dark .example-sticker { background-color: #687DFC; color: #000; }
+.theme-light .web-sticker.example-sticker:hover {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04));
+}
+.theme-dark .web-sticker.example-sticker:hover {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04));
+}
+.theme-light .web-sticker.example-sticker-8:hover {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
+}
+.theme-dark .web-sticker.example-sticker-8:hover {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08));
+}
+
+.test-sticker { padding: 4px; background: #FDD9D4; color: #DB001C; --h: 6.7; --s: 100%; --l: 91.2%; --rgb: 253, 217, 212; --text: #DB001C; }
+.no-rf-mileage { color: #000; }
+.theme-dark .no-rf-mileage { color: #fff; }
+.china-sticker { gap: 4px; padding-left: 4px; }
+.test-icon { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+.theme-dark .test-sticker {
+  background-color: #580506;
+  --h: 359.3; --s: 89.2%; --l: 18.2%; --rgb: 88, 5, 6; --text: #DB001C;
+}
+
+
+    /* Price with VAT sticker: theme-specific label and chevron colors */
+    .web-sticker.price-vat {
+      color: #000000 !important;
+    }
+    .theme-dark .web-sticker.price-vat {
+      color: #FFFFFF !important;
+    }
+    .web-sticker.delivery-state {
+      color: #DB001C !important;
+    }
+</style>
+</head>
+<body>
+
+<div class="theme-panel theme-light">
+<div class="section hsl">
+  <div class="price-list">
+    <div class="web-sticker normal">нормальная цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated">ниже рынка <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated">выше рынка <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker good">хорошая цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker excellent">отличная цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker high">высокая цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated">без оценки <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    
+    <div class="web-sticker certified">сертифицирован</div>
+    <div class="web-sticker owner owner-sticker"><svg class="owner-icon" width="16" height="16" viewBox="4 4 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M10.8391 19.4961C10.8636 19.5223 10.8894 19.5474 10.9156 19.5719C10.9071 19.5639 10.8983 19.5559 10.8899 19.5477C10.8726 19.5308 10.8556 19.5137 10.8391 19.4961Z" fill="#9F87F7"></path><path d="M10.8391 4.50393C11.4381 3.86287 12.4433 3.82917 13.0844 4.42815C13.1106 4.45265 13.1365 4.47772 13.161 4.50393L14.0149 5.41799C14.3281 5.75322 14.7712 5.93665 15.2297 5.92112L16.4797 5.87893C17.3565 5.84927 18.0913 6.53573 18.1211 7.41252C18.1223 7.44837 18.1223 7.48449 18.1211 7.52034L18.0789 8.77034C18.0634 9.22888 18.2468 9.67192 18.5821 9.98518L19.4961 10.8391C20.1372 11.4381 20.1709 12.4433 19.5719 13.0844C19.5474 13.1106 19.5223 13.1365 19.4961 13.161L18.5821 14.0149C18.2468 14.3281 18.0634 14.7712 18.0789 15.2297L18.1211 16.4797C18.1375 16.9635 17.9361 17.4042 17.6047 17.7071C16.5142 15.7352 14.4128 14.4 12 14.4C9.58729 14.4 7.48669 15.7353 6.39612 17.7071C6.09133 17.4288 5.89409 17.0326 5.87893 16.5875C5.87772 16.5517 5.87772 16.5156 5.87893 16.4797L5.92112 15.2297C5.93666 14.7712 5.75321 14.3281 5.41799 14.0149L4.50393 13.161C3.86287 12.5619 3.82918 11.5568 4.42815 10.9157C4.45265 10.8894 4.47772 10.8636 4.50393 10.8391L5.41799 9.98518C5.75321 9.67192 5.93666 9.22888 5.92112 8.77034L5.87893 7.52034C5.84924 6.6435 6.53572 5.90881 7.41252 5.87893C7.44836 5.87774 7.4845 5.87774 7.52034 5.87893L8.77034 5.92112C9.22887 5.93665 9.67194 5.75322 9.98518 5.41799L10.8391 4.50393ZM12 8.00002C10.6746 8.00005 9.60002 9.07455 9.60002 10.4C9.60002 11.7255 10.6746 12.8 12 12.8C13.3255 12.8 14.4 11.7255 14.4 10.4C14.4 9.07454 13.3255 8.00002 12 8.00002Z" fill-rule="evenodd" clip-rule="evenodd" fill="#9F87F7"></path><path opacity="0.5" d="M17.6044 17.707C17.3352 17.953 16.9803 18.108 16.5873 18.1213C16.5515 18.1225 16.5156 18.1225 16.4797 18.1213L15.2296 18.0789C14.771 18.0634 14.3282 18.2468 14.0149 18.582L13.1609 19.496C12.5618 20.1371 11.5565 20.1711 10.9154 19.5721C10.8891 19.5476 10.8638 19.5222 10.8392 19.496L9.98524 18.582C9.672 18.2468 9.22913 18.0634 8.77059 18.0789L7.52048 18.1213C7.08877 18.1359 6.69145 17.9769 6.39575 17.707C7.48631 15.7352 9.58727 14.4 12.0001 14.4C14.4129 14.4 16.5139 15.7352 17.6044 17.707ZM12.0001 8C13.3256 8 14.4001 9.07452 14.4001 10.4C14.4001 11.7255 13.3256 12.8 12.0001 12.8C10.6746 12.8 9.60009 11.7255 9.60009 10.4C9.60009 9.07452 10.6746 8 12.0001 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#9F87F7"></path></svg><span>от собственника</span></div> <div class="web-sticker unrated no-rf-mileage china-sticker"><svg class="owner-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#china1_clip0_44558_32371)">
+<circle cx="8" cy="8" r="8" fill="#E55345"/>
+<use xlink:href="#china1_stroke0_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china1_stroke0_44558_32371" fill="url(#china1_paint0_linear_44558_32371)"/>
+<use xlink:href="#china1_stroke1_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china1_stroke1_44558_32371" fill="url(#china1_paint1_linear_44558_32371)"/>
+<use xlink:href="#china1_stroke2_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china1_stroke2_44558_32371" fill="url(#china1_paint2_linear_44558_32371)"/>
+<use xlink:href="#china1_stroke3_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china1_stroke3_44558_32371" fill="url(#china1_paint3_linear_44558_32371)"/>
+<use xlink:href="#china1_stroke4_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china1_stroke4_44558_32371" fill="url(#china1_paint4_linear_44558_32371)"/>
+</g>
+<defs>
+<linearGradient id="china1_paint0_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china1_paint1_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china1_paint2_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china1_paint3_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china1_paint4_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<clipPath id="china1_clip0_44558_32371">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+<path id="china1_stroke0_44558_32371" d="M9.11817 10.9287C9.55192 10.9289 9.90333 11.281 9.90333 11.7148C9.9031 12.1484 9.55178 12.4998 9.11817 12.5C8.68437 12.5 8.33226 12.1486 8.33204 11.7148C8.33204 11.2809 8.68423 10.9287 9.11817 10.9287Z"/>
+<path id="china1_stroke1_44558_32371" d="M4.99415 4.11914C5.06217 3.93801 5.31868 3.93803 5.38672 4.11914L6.17872 6.23047C6.20818 6.30882 6.28163 6.36231 6.36524 6.36621L8.61817 6.4668C8.81143 6.47552 8.89042 6.71915 8.73926 6.83984L6.97657 8.24609C6.91098 8.2984 6.88296 8.38495 6.90528 8.46582L7.50489 10.6387C7.55638 10.8252 7.34903 10.9758 7.18751 10.8691L5.30567 9.62695C5.23581 9.58105 5.14505 9.58102 5.0752 9.62695L3.19336 10.8691C3.03184 10.9758 2.82449 10.8252 2.87598 10.6387L3.47559 8.46582C3.49791 8.38495 3.46989 8.2984 3.4043 8.24609L1.64161 6.83984C1.49056 6.71915 1.56953 6.47559 1.7627 6.4668L4.01563 6.36621C4.09926 6.36235 4.17267 6.30883 4.20215 6.23047L4.99415 4.11914Z"/>
+<path id="china1_stroke2_44558_32371" d="M11.2158 8.83496C11.6496 8.83519 12.001 9.1873 12.001 9.62109C12.0008 10.0547 11.6494 10.406 11.2158 10.4062C10.782 10.4062 10.4299 10.0548 10.4297 9.62109C10.4297 9.18716 10.7819 8.83496 11.2158 8.83496Z"/>
+<path id="china1_stroke3_44558_32371" d="M11.2158 5.69238C11.6496 5.69261 12.001 6.04472 12.001 6.47852C12.0008 6.91212 11.6494 7.26345 11.2158 7.26367C10.782 7.26367 10.4299 6.91226 10.4297 6.47852C10.4297 6.04458 10.7819 5.69238 11.2158 5.69238Z"/>
+<path id="china1_stroke4_44558_32371" d="M9.11817 3.59668C9.55192 3.59691 9.90333 3.94901 9.90333 4.38281C9.9031 4.81642 9.55178 5.16774 9.11817 5.16797C8.68437 5.16797 8.33226 4.81656 8.33204 4.38281C8.33204 3.94887 8.68423 3.59668 9.11817 3.59668Z"/>
+</defs>
+</svg><span>под заказ из Китая</span></div> <div class="web-sticker unrated no-rf-mileage china-sticker"><svg class="owner-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_10405_104)">
+<path d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16Z" fill="white"/>
+<path d="M2.40538 3.5756C2.51532 3.36661 2.70369 3.2099 2.92905 3.13995C3.15441 3.07 3.3983 3.09254 3.60706 3.2026C3.81582 3.31266 3.97236 3.50124 4.04223 3.72685C4.11211 3.95246 4.0896 4.19661 3.97965 4.4056L2.94678 6.3676C2.83684 6.57659 2.64847 6.7333 2.42311 6.80325C2.19775 6.8732 1.95386 6.85066 1.7451 6.7406C1.53634 6.63054 1.3798 6.44196 1.30993 6.21635C1.24005 5.99074 1.26256 5.74659 1.37251 5.5376L2.40538 3.5756ZM13.5202 12.4256C13.4103 12.6347 13.2218 12.7916 12.9964 12.8616C12.7709 12.9316 12.5269 12.9092 12.318 12.7991C12.1091 12.689 11.9525 12.5004 11.8825 12.2747C11.8125 12.049 11.835 11.8047 11.9449 11.5956L12.9768 9.6326C13.0312 9.52912 13.1055 9.43738 13.1954 9.36264C13.2852 9.28789 13.3889 9.23159 13.5005 9.19695C13.6121 9.16231 13.7294 9.15002 13.8457 9.16077C13.962 9.17152 14.0751 9.2051 14.1785 9.2596C14.2819 9.3141 14.3735 9.38845 14.4482 9.4784C14.5228 9.56835 14.5791 9.67214 14.6137 9.78385C14.6483 9.89556 14.6605 10.013 14.6498 10.1295C14.6391 10.2459 14.6055 10.3591 14.5511 10.4626L13.5202 12.4256ZM1.39848 10.5196C1.34011 10.4183 1.30224 10.3065 1.28704 10.1905C1.27183 10.0745 1.2796 9.95669 1.30988 9.84373C1.37105 9.61559 1.52023 9.42112 1.72462 9.3031C1.92901 9.18508 2.17187 9.15317 2.39975 9.21441C2.62764 9.27564 2.8219 9.42499 2.93979 9.6296L4.04858 11.5496C4.10702 11.6509 4.14495 11.7628 4.16021 11.8788C4.17548 11.9947 4.16777 12.1126 4.13753 12.2256C4.10729 12.3386 4.05511 12.4446 3.98398 12.5374C3.91284 12.6302 3.82414 12.7081 3.72293 12.7666C3.62173 12.8251 3.51001 12.8631 3.39414 12.8784C3.27828 12.8936 3.16054 12.8859 3.04766 12.8556C2.81968 12.7945 2.62529 12.6452 2.50727 12.4406L1.39848 10.5196ZM14.611 5.4806C14.7289 5.68521 14.7608 5.92833 14.6996 6.15647C14.6384 6.38461 14.4893 6.57908 14.2849 6.6971C14.0805 6.81512 13.8376 6.84703 13.6097 6.7858C13.3818 6.72456 13.1876 6.57521 13.0697 6.3706L11.9609 4.4496C11.843 4.24499 11.8111 4.00187 11.8723 3.77373C11.9335 3.54559 12.0827 3.35112 12.2871 3.2331C12.4914 3.11508 12.7343 3.08317 12.9622 3.1444C13.1901 3.20564 13.3843 3.35499 13.5022 3.5596L14.611 5.4806Z" fill="#4D4D4D"/>
+<path d="M9.81325 9.17449C9.57783 9.52942 9.27487 9.83437 8.92169 10.0719C8.56852 10.3094 8.17206 10.4749 7.755 10.5588C7.33794 10.6426 6.90846 10.6433 6.49113 10.5608C6.07379 10.4783 5.6768 10.3141 5.32286 10.0777C4.96892 9.84137 4.66497 9.53741 4.4284 9.18325C4.19184 8.82909 4.02729 8.43169 3.94419 8.01377C3.86109 7.59584 3.86105 7.16561 3.94409 6.74768C4.02712 6.32974 4.1916 5.93231 4.4281 5.57811C5.0695 4.63997 6.05407 3.99278 7.16848 3.77675C8.28289 3.56073 9.4374 3.79328 10.3818 4.42402C11.3263 5.05475 11.9846 6.03287 12.2142 7.14645C12.4438 8.26003 12.2261 9.41937 11.6083 10.3733" fill="#CD2E3A"/>
+<path d="M8.01813 7.9757C8.33551 7.49879 8.82902 7.16771 9.39008 7.0553C9.95114 6.9429 10.5338 7.05836 11.0099 7.3763C11.486 7.69424 11.8164 8.18861 11.9287 8.75066C12.0409 9.3127 11.9256 9.89638 11.6082 10.3733C11.2939 10.8456 10.8898 11.2512 10.419 11.5671C9.94823 11.8829 9.41994 12.1028 8.86432 12.2141C8.3087 12.3254 7.73664 12.326 7.18079 12.2158C6.62494 12.1057 6.09619 11.8869 5.62473 11.5721C5.15327 11.2572 4.74834 10.8524 4.43305 10.3808C4.11776 9.90918 3.89828 9.37997 3.78716 8.82338C3.67604 8.26678 3.67544 7.69372 3.7854 7.13689C3.89536 6.58007 4.11373 6.05039 4.42803 5.57811C4.11065 6.05502 3.99538 6.6387 4.1076 7.20074C4.21981 7.76279 4.5503 8.25716 5.02638 8.5751C5.50246 8.89304 6.08512 9.0085 6.64618 8.89609C7.20724 8.78369 7.70074 8.45261 8.01813 7.9757Z" fill="#0047A0"/>
+</g>
+<defs>
+<clipPath id="clip0_10405_104">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg><span>под заказ из Кореи</span></div> <div class="web-sticker test-sticker"><svg class="test-icon" viewBox="4 4 16 16" aria-hidden="true"><path d="M13.0294 4.55071C13.7002 4.55071 14.345 4.81345 14.8233 5.28375L19.5141 9.89816C20.1585 10.5323 20.1624 11.5697 19.5231 12.209L17.5965 14.1365C16.9608 14.7719 15.9295 14.7722 15.2939 14.1365L13.7279 12.5696L9.40868 17.3212C8.54489 18.271 7.01767 18.3123 6.11138 17.3502C5.23085 16.4154 5.31146 14.9336 6.2885 14.1002L11.0582 10.0317L8.355 7.32844C7.32989 6.30307 8.05603 4.55009 9.50587 4.5498L13.0294 4.55071Z" fill="#DB001C"/></svg></div> <div class="web-sticker test-sticker"><svg class="test-icon" viewBox="4 4 16 16" aria-hidden="true"><path d="M4.96979 5.09473C5.26269 4.80186 5.73746 4.80184 6.03034 5.09473L19.0303 18.0947C19.3232 18.3876 19.3232 18.8624 19.0303 19.1553C18.7375 19.4482 18.2627 19.4481 17.9698 19.1553L16.9298 18.1152C16.5767 18.4308 16.1128 18.625 15.6016 18.625H8.3985C7.29403 18.6249 6.3985 17.7295 6.3985 16.625V11.1846C6.39868 10.2204 6.74773 9.2898 7.378 8.56348L4.96979 6.15527C4.6769 5.86238 4.6769 5.38762 4.96979 5.09473Z" fill="#DB001C"/><path d="M15.6016 4.625C16.7062 4.625 17.6016 5.52043 17.6016 6.625V14.5557L9.40339 6.35742L10.1075 5.59375C10.6755 4.97643 11.4767 4.62512 12.3155 4.625H15.6016Z" fill="#DB001C"/></svg></div>
+  <div class="web-sticker unrated price-vat">Цена с НДС <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated no-rf-mileage">без пробега по РФ</div>
+    <div class="web-sticker excellent example-sticker">пример текста</div>
+    <div class="web-sticker excellent example-sticker example-sticker-8">пример текста</div></div>
+</div>
+
+
+
+
+
+
+
+</div>
+<div class="theme-panel theme-dark">
+<div class="section hsl">
+  <div class="price-list">
+    <div class="web-sticker normal">нормальная цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated">ниже рынка <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated">выше рынка <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker good">хорошая цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker excellent">отличная цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker high">высокая цена <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated">без оценки <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    
+    <div class="web-sticker certified">сертифицирован</div>
+    <div class="web-sticker owner owner-sticker"><svg class="owner-icon" width="16" height="16" viewBox="4 4 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M10.8391 19.4961C10.8636 19.5223 10.8894 19.5474 10.9156 19.5719C10.9071 19.5639 10.8983 19.5559 10.8899 19.5477C10.8726 19.5308 10.8556 19.5137 10.8391 19.4961Z" fill="#9F87F7"></path><path d="M10.8391 4.50393C11.4381 3.86287 12.4433 3.82917 13.0844 4.42815C13.1106 4.45265 13.1365 4.47772 13.161 4.50393L14.0149 5.41799C14.3281 5.75322 14.7712 5.93665 15.2297 5.92112L16.4797 5.87893C17.3565 5.84927 18.0913 6.53573 18.1211 7.41252C18.1223 7.44837 18.1223 7.48449 18.1211 7.52034L18.0789 8.77034C18.0634 9.22888 18.2468 9.67192 18.5821 9.98518L19.4961 10.8391C20.1372 11.4381 20.1709 12.4433 19.5719 13.0844C19.5474 13.1106 19.5223 13.1365 19.4961 13.161L18.5821 14.0149C18.2468 14.3281 18.0634 14.7712 18.0789 15.2297L18.1211 16.4797C18.1375 16.9635 17.9361 17.4042 17.6047 17.7071C16.5142 15.7352 14.4128 14.4 12 14.4C9.58729 14.4 7.48669 15.7353 6.39612 17.7071C6.09133 17.4288 5.89409 17.0326 5.87893 16.5875C5.87772 16.5517 5.87772 16.5156 5.87893 16.4797L5.92112 15.2297C5.93666 14.7712 5.75321 14.3281 5.41799 14.0149L4.50393 13.161C3.86287 12.5619 3.82918 11.5568 4.42815 10.9157C4.45265 10.8894 4.47772 10.8636 4.50393 10.8391L5.41799 9.98518C5.75321 9.67192 5.93666 9.22888 5.92112 8.77034L5.87893 7.52034C5.84924 6.6435 6.53572 5.90881 7.41252 5.87893C7.44836 5.87774 7.4845 5.87774 7.52034 5.87893L8.77034 5.92112C9.22887 5.93665 9.67194 5.75322 9.98518 5.41799L10.8391 4.50393ZM12 8.00002C10.6746 8.00005 9.60002 9.07455 9.60002 10.4C9.60002 11.7255 10.6746 12.8 12 12.8C13.3255 12.8 14.4 11.7255 14.4 10.4C14.4 9.07454 13.3255 8.00002 12 8.00002Z" fill-rule="evenodd" clip-rule="evenodd" fill="#9F87F7"></path><path opacity="0.5" d="M17.6044 17.707C17.3352 17.953 16.9803 18.108 16.5873 18.1213C16.5515 18.1225 16.5156 18.1225 16.4797 18.1213L15.2296 18.0789C14.771 18.0634 14.3282 18.2468 14.0149 18.582L13.1609 19.496C12.5618 20.1371 11.5565 20.1711 10.9154 19.5721C10.8891 19.5476 10.8638 19.5222 10.8392 19.496L9.98524 18.582C9.672 18.2468 9.22913 18.0634 8.77059 18.0789L7.52048 18.1213C7.08877 18.1359 6.69145 17.9769 6.39575 17.707C7.48631 15.7352 9.58727 14.4 12.0001 14.4C14.4129 14.4 16.5139 15.7352 17.6044 17.707ZM12.0001 8C13.3256 8 14.4001 9.07452 14.4001 10.4C14.4001 11.7255 13.3256 12.8 12.0001 12.8C10.6746 12.8 9.60009 11.7255 9.60009 10.4C9.60009 9.07452 10.6746 8 12.0001 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#9F87F7"></path></svg><span>от собственника</span></div> <div class="web-sticker unrated no-rf-mileage china-sticker"><svg class="owner-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#china2_clip0_44558_32371)">
+<circle cx="8" cy="8" r="8" fill="#E55345"/>
+<use xlink:href="#china2_stroke0_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china2_stroke0_44558_32371" fill="url(#china2_paint0_linear_44558_32371)"/>
+<use xlink:href="#china2_stroke1_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china2_stroke1_44558_32371" fill="url(#china2_paint1_linear_44558_32371)"/>
+<use xlink:href="#china2_stroke2_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china2_stroke2_44558_32371" fill="url(#china2_paint2_linear_44558_32371)"/>
+<use xlink:href="#china2_stroke3_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china2_stroke3_44558_32371" fill="url(#china2_paint3_linear_44558_32371)"/>
+<use xlink:href="#china2_stroke4_44558_32371" fill="#D9D9D9"/>
+<use xlink:href="#china2_stroke4_44558_32371" fill="url(#china2_paint4_linear_44558_32371)"/>
+</g>
+<defs>
+<linearGradient id="china2_paint0_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china2_paint1_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china2_paint2_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china2_paint3_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<linearGradient id="china2_paint4_linear_44558_32371" x1="9.85023" y1="5.37862" x2="10.0109" y2="7.6551" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF783"/>
+<stop offset="1" stop-color="#FFF01D"/>
+</linearGradient>
+<clipPath id="china2_clip0_44558_32371">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+<path id="china2_stroke0_44558_32371" d="M9.11817 10.9287C9.55192 10.9289 9.90333 11.281 9.90333 11.7148C9.9031 12.1484 9.55178 12.4998 9.11817 12.5C8.68437 12.5 8.33226 12.1486 8.33204 11.7148C8.33204 11.2809 8.68423 10.9287 9.11817 10.9287Z"/>
+<path id="china2_stroke1_44558_32371" d="M4.99415 4.11914C5.06217 3.93801 5.31868 3.93803 5.38672 4.11914L6.17872 6.23047C6.20818 6.30882 6.28163 6.36231 6.36524 6.36621L8.61817 6.4668C8.81143 6.47552 8.89042 6.71915 8.73926 6.83984L6.97657 8.24609C6.91098 8.2984 6.88296 8.38495 6.90528 8.46582L7.50489 10.6387C7.55638 10.8252 7.34903 10.9758 7.18751 10.8691L5.30567 9.62695C5.23581 9.58105 5.14505 9.58102 5.0752 9.62695L3.19336 10.8691C3.03184 10.9758 2.82449 10.8252 2.87598 10.6387L3.47559 8.46582C3.49791 8.38495 3.46989 8.2984 3.4043 8.24609L1.64161 6.83984C1.49056 6.71915 1.56953 6.47559 1.7627 6.4668L4.01563 6.36621C4.09926 6.36235 4.17267 6.30883 4.20215 6.23047L4.99415 4.11914Z"/>
+<path id="china2_stroke2_44558_32371" d="M11.2158 8.83496C11.6496 8.83519 12.001 9.1873 12.001 9.62109C12.0008 10.0547 11.6494 10.406 11.2158 10.4062C10.782 10.4062 10.4299 10.0548 10.4297 9.62109C10.4297 9.18716 10.7819 8.83496 11.2158 8.83496Z"/>
+<path id="china2_stroke3_44558_32371" d="M11.2158 5.69238C11.6496 5.69261 12.001 6.04472 12.001 6.47852C12.0008 6.91212 11.6494 7.26345 11.2158 7.26367C10.782 7.26367 10.4299 6.91226 10.4297 6.47852C10.4297 6.04458 10.7819 5.69238 11.2158 5.69238Z"/>
+<path id="china2_stroke4_44558_32371" d="M9.11817 3.59668C9.55192 3.59691 9.90333 3.94901 9.90333 4.38281C9.9031 4.81642 9.55178 5.16774 9.11817 5.16797C8.68437 5.16797 8.33226 4.81656 8.33204 4.38281C8.33204 3.94887 8.68423 3.59668 9.11817 3.59668Z"/>
+</defs>
+</svg><span>под заказ из Китая</span></div> <div class="web-sticker unrated no-rf-mileage china-sticker"><svg class="owner-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_10405_104_korea2)">
+<path d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16Z" fill="white"/>
+<path d="M2.40538 3.5756C2.51532 3.36661 2.70369 3.2099 2.92905 3.13995C3.15441 3.07 3.3983 3.09254 3.60706 3.2026C3.81582 3.31266 3.97236 3.50124 4.04223 3.72685C4.11211 3.95246 4.0896 4.19661 3.97965 4.4056L2.94678 6.3676C2.83684 6.57659 2.64847 6.7333 2.42311 6.80325C2.19775 6.8732 1.95386 6.85066 1.7451 6.7406C1.53634 6.63054 1.3798 6.44196 1.30993 6.21635C1.24005 5.99074 1.26256 5.74659 1.37251 5.5376L2.40538 3.5756ZM13.5202 12.4256C13.4103 12.6347 13.2218 12.7916 12.9964 12.8616C12.7709 12.9316 12.5269 12.9092 12.318 12.7991C12.1091 12.689 11.9525 12.5004 11.8825 12.2747C11.8125 12.049 11.835 11.8047 11.9449 11.5956L12.9768 9.6326C13.0312 9.52912 13.1055 9.43738 13.1954 9.36264C13.2852 9.28789 13.3889 9.23159 13.5005 9.19695C13.6121 9.16231 13.7294 9.15002 13.8457 9.16077C13.962 9.17152 14.0751 9.2051 14.1785 9.2596C14.2819 9.3141 14.3735 9.38845 14.4482 9.4784C14.5228 9.56835 14.5791 9.67214 14.6137 9.78385C14.6483 9.89556 14.6605 10.013 14.6498 10.1295C14.6391 10.2459 14.6055 10.3591 14.5511 10.4626L13.5202 12.4256ZM1.39848 10.5196C1.34011 10.4183 1.30224 10.3065 1.28704 10.1905C1.27183 10.0745 1.2796 9.95669 1.30988 9.84373C1.37105 9.61559 1.52023 9.42112 1.72462 9.3031C1.92901 9.18508 2.17187 9.15317 2.39975 9.21441C2.62764 9.27564 2.8219 9.42499 2.93979 9.6296L4.04858 11.5496C4.10702 11.6509 4.14495 11.7628 4.16021 11.8788C4.17548 11.9947 4.16777 12.1126 4.13753 12.2256C4.10729 12.3386 4.05511 12.4446 3.98398 12.5374C3.91284 12.6302 3.82414 12.7081 3.72293 12.7666C3.62173 12.8251 3.51001 12.8631 3.39414 12.8784C3.27828 12.8936 3.16054 12.8859 3.04766 12.8556C2.81968 12.7945 2.62529 12.6452 2.50727 12.4406L1.39848 10.5196ZM14.611 5.4806C14.7289 5.68521 14.7608 5.92833 14.6996 6.15647C14.6384 6.38461 14.4893 6.57908 14.2849 6.6971C14.0805 6.81512 13.8376 6.84703 13.6097 6.7858C13.3818 6.72456 13.1876 6.57521 13.0697 6.3706L11.9609 4.4496C11.843 4.24499 11.8111 4.00187 11.8723 3.77373C11.9335 3.54559 12.0827 3.35112 12.2871 3.2331C12.4914 3.11508 12.7343 3.08317 12.9622 3.1444C13.1901 3.20564 13.3843 3.35499 13.5022 3.5596L14.611 5.4806Z" fill="#4D4D4D"/>
+<path d="M9.81325 9.17449C9.57783 9.52942 9.27487 9.83437 8.92169 10.0719C8.56852 10.3094 8.17206 10.4749 7.755 10.5588C7.33794 10.6426 6.90846 10.6433 6.49113 10.5608C6.07379 10.4783 5.6768 10.3141 5.32286 10.0777C4.96892 9.84137 4.66497 9.53741 4.4284 9.18325C4.19184 8.82909 4.02729 8.43169 3.94419 8.01377C3.86109 7.59584 3.86105 7.16561 3.94409 6.74768C4.02712 6.32974 4.1916 5.93231 4.4281 5.57811C5.0695 4.63997 6.05407 3.99278 7.16848 3.77675C8.28289 3.56073 9.4374 3.79328 10.3818 4.42402C11.3263 5.05475 11.9846 6.03287 12.2142 7.14645C12.4438 8.26003 12.2261 9.41937 11.6083 10.3733" fill="#CD2E3A"/>
+<path d="M8.01813 7.9757C8.33551 7.49879 8.82902 7.16771 9.39008 7.0553C9.95114 6.9429 10.5338 7.05836 11.0099 7.3763C11.486 7.69424 11.8164 8.18861 11.9287 8.75066C12.0409 9.3127 11.9256 9.89638 11.6082 10.3733C11.2939 10.8456 10.8898 11.2512 10.419 11.5671C9.94823 11.8829 9.41994 12.1028 8.86432 12.2141C8.3087 12.3254 7.73664 12.326 7.18079 12.2158C6.62494 12.1057 6.09619 11.8869 5.62473 11.5721C5.15327 11.2572 4.74834 10.8524 4.43305 10.3808C4.11776 9.90918 3.89828 9.37997 3.78716 8.82338C3.67604 8.26678 3.67544 7.69372 3.7854 7.13689C3.89536 6.58007 4.11373 6.05039 4.42803 5.57811C4.11065 6.05502 3.99538 6.6387 4.1076 7.20074C4.21981 7.76279 4.5503 8.25716 5.02638 8.5751C5.50246 8.89304 6.08512 9.0085 6.64618 8.89609C7.20724 8.78369 7.70074 8.45261 8.01813 7.9757Z" fill="#0047A0"/>
+</g>
+<defs>
+<clipPath id="clip0_10405_104_korea2">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg><span>под заказ из Кореи</span></div> <div class="web-sticker test-sticker"><svg class="test-icon" viewBox="4 4 16 16" aria-hidden="true"><path d="M13.0294 4.55071C13.7002 4.55071 14.345 4.81345 14.8233 5.28375L19.5141 9.89816C20.1585 10.5323 20.1624 11.5697 19.5231 12.209L17.5965 14.1365C16.9608 14.7719 15.9295 14.7722 15.2939 14.1365L13.7279 12.5696L9.40868 17.3212C8.54489 18.271 7.01767 18.3123 6.11138 17.3502C5.23085 16.4154 5.31146 14.9336 6.2885 14.1002L11.0582 10.0317L8.355 7.32844C7.32989 6.30307 8.05603 4.55009 9.50587 4.5498L13.0294 4.55071Z" fill="#DB001C"/></svg></div> <div class="web-sticker test-sticker"><svg class="test-icon" viewBox="4 4 16 16" aria-hidden="true"><path d="M4.96979 5.09473C5.26269 4.80186 5.73746 4.80184 6.03034 5.09473L19.0303 18.0947C19.3232 18.3876 19.3232 18.8624 19.0303 19.1553C18.7375 19.4482 18.2627 19.4481 17.9698 19.1553L16.9298 18.1152C16.5767 18.4308 16.1128 18.625 15.6016 18.625H8.3985C7.29403 18.6249 6.3985 17.7295 6.3985 16.625V11.1846C6.39868 10.2204 6.74773 9.2898 7.378 8.56348L4.96979 6.15527C4.6769 5.86238 4.6769 5.38762 4.96979 5.09473Z" fill="#DB001C"/><path d="M15.6016 4.625C16.7062 4.625 17.6016 5.52043 17.6016 6.625V14.5557L9.40339 6.35742L10.1075 5.59375C10.6755 4.97643 11.4767 4.62512 12.3155 4.625H15.6016Z" fill="#DB001C"/></svg></div>
+  <div class="web-sticker unrated price-vat">Цена с НДС <svg class="chevron" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="web-sticker unrated no-rf-mileage">без пробега по РФ</div>
+    <div class="web-sticker excellent example-sticker">пример текста</div>
+    <div class="web-sticker excellent example-sticker example-sticker-8">пример текста</div></div>
+</div>
+
+
+
+
+
+
+
+</div>
+
+<button class="theme-toggle" id="theme-switch" type="button">Темная тема</button>
+<script>
+  const themeSwitch = document.getElementById('theme-switch');
+  themeSwitch.addEventListener('click', function () {
+    const darkMode = document.body.classList.toggle('dark-mode');
+    themeSwitch.textContent = darkMode ? 'Светлая тема' : 'Темная тема';
+  });
+</script>
+</body>
+</html>
